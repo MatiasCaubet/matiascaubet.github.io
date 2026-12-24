@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231b1a17%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Georgia%27 font-size=%2720%27 fill=%27%23f4f0e8%27 text-anchor=%27middle%27%3EM%3C/text%3E%3Ccircle cx=%2726%27 cy=%2722%27 r=%272.5%27 fill=%27%23d6402b%27/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=20261224" />
+  <link rel="stylesheet" href="styles.css?v=20261224b" />
 </head>
 
 <body>
@@ -77,6 +77,11 @@
               <svg aria-hidden="true"><use href="#i-in"/></svg>LinkedIn
             </a>
           </div>
+          <div class="cv-links">
+            <span class="mono">CV · PDF</span>
+            <a hidden data-cv="ES" lang="es" hreflang="es" aria-label="Descargar CV en español (PDF)">Español ↓</a>
+            <a hidden data-cv="EN" lang="en" hreflang="en" aria-label="Download CV in English (PDF)">English ↓</a>
+          </div>
           <p class="hero-meta mono">
             <span>APIs REST</span><span>PostgreSQL</span><span>NLP</span><span>Testing</span>
           </p>
@@ -129,11 +134,17 @@
             <p>Trabajé en la migración a un esquema de análisis separado. Un proceso ETL carga las 32 tablas del modelo en estrella en una transacción. El tablero muestra datos agregados y oculta los grupos muy chicos para preservar la privacidad.</p>
           </article>
         </div>
+        <div class="source-links">
+          <a href="https://github.com/MatiasCaubet/Laboratorio_exoma">Ver Exoma en GitHub ↗</a>
+          <a href="https://github.com/MatiasCaubet/Laboratorio_exoma/tree/main/sistema/app/logistica">Logística</a>
+          <a href="https://github.com/MatiasCaubet/Laboratorio_exoma/blob/main/sistema/app/almacen/etl.py">Proceso ETL</a>
+          <a href="https://github.com/MatiasCaubet/Laboratorio_exoma/blob/main/sistema/app/metricas/privacidad.py">Privacidad del tablero</a>
+        </div>
         <details class="exoma-notes">
           <summary>Arquitectura, permisos e integraciones</summary>
           <div class="cascade"><span>React + TypeScript</span><i>→</i><span>Django Ninja</span><i>→</i><span>PostgreSQL</span><i>→</i><span class="ai">ETL</span><i>→</i><span>Tablero</span></div>
           <p>La API controla los permisos de siete roles. Por ejemplo, quien organiza los recorridos necesita ver los turnos de ese día. A dirección le interesa comparar períodos. Para eso separamos las consultas del tablero de las operaciones diarias.</p>
-          <p>Aislamos las llamadas HTTP a servicios externos en adaptadores. Para la demo podíamos reemplazarlas por respuestas locales y probar qué pasaba si un servicio no contestaba. El código y la documentación interna del equipo son privados.</p>
+          <p>Aislamos las llamadas HTTP a servicios externos en adaptadores. Para la demo podíamos reemplazarlas por respuestas locales y probar qué pasaba si un servicio no contestaba.</p>
         </details>
       </div>
     </section>
@@ -186,10 +197,10 @@
             </div>
           </article>
 
-          <article class="case reveal">
+          <article class="case reveal" id="lifia">
             <div class="case-side">
               <span class="case-num">02</span>
-              <span class="case-ctx mono">Investigación<br>NLP</span>
+              <span class="case-ctx mono">Investigación<br>LIFIA · UNLP</span>
             </div>
             <div>
               <h3>Oraciones impersonales en inglés</h3>
@@ -197,7 +208,7 @@
               <div class="cascade"><span>POST /analyze</span><i>→</i><span>spaCy</span><i>→</i><span>reglas</span><i>→</i><span class="ai">clasificador si hay dudas</span></div>
               <div class="case-cols">
                 <div><h4 class="mono">Investigación</h4>
-                  <p>En la Facultad de Informática de la UNLP colaboro en un microservicio que detecta construcciones impersonales al revisar la redacción de requerimientos.</p></div>
+                  <p>Desde marzo de 2026 colaboro en un proyecto de investigación del LIFIA, en la Facultad de Informática de la UNLP. Desarrollé parte de un microservicio que identifica construcciones impersonales en requerimientos de software.</p></div>
                 <div><h4 class="mono">Análisis</h4>
                   <p>Con spaCy analizamos las relaciones entre las palabras. Cuando las reglas no alcanzan para decidir, la oración pasa a un clasificador que entrenamos con un corpus propio.</p></div>
                 <div><h4 class="mono">Resultado</h4>
@@ -287,6 +298,23 @@
           </li>
         </ul>
 
+        <aside class="test-note" id="tests" aria-labelledby="tests-title">
+          <h3 id="tests-title">Pruebas de integración y cobertura</h3>
+          <div class="test-grid">
+            <div>
+              <h4 class="mono">EventHub · .NET 8</h4>
+              <p>¿Qué puede consultar alguien que todavía no inició sesión? Las pruebas levantan la API con PostgreSQL, verifican que el catálogo sea público y que el servidor pida autenticación para ver las entradas. Coverlet mide la cobertura de las pruebas unitarias.</p>
+              <a href="https://github.com/MatiasCaubet/DotNet/blob/main/EventHub/test/EventHub.IntegrationTests/ApiTests.cs">Pruebas HTTP</a>
+              <a href="https://github.com/MatiasCaubet/DotNet/actions/workflows/ci.yml">Resultados de .NET ↗</a>
+            </div>
+            <div>
+              <h4 class="mono">Bazar · Note · Supermercado</h4>
+              <p>Cada API de Spring Boot corre con su propia base MySQL. Verifico que se puedan listar registros y que una solicitud con JSON incompleto se rechace sin guardar datos. JaCoCo mide las líneas y ramas que se ejecutan durante las pruebas y las llamadas HTTP.</p>
+              <a href="https://github.com/MatiasCaubet/SpringBoot/blob/main/.github/workflows/ci.yml">Pruebas en CI</a>
+              <a href="https://github.com/MatiasCaubet/SpringBoot/actions/workflows/ci.yml">Resultados de Java ↗</a>
+            </div>
+          </div>
+        </aside>
         <p class="repos mono reveal">
           Repositorios:
           <a href="https://github.com/MatiasCaubet/SpringBoot" target="_blank" rel="noreferrer">SpringBoot ↗</a>
@@ -356,5 +384,6 @@
 
   </main>
   <script src="script.js?v=20261118"></script>
+  <script src="cv.js?v=20261224" defer></script>
 </body>
 </html>
