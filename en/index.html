@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231b1a17%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Georgia%27 font-size=%2720%27 fill=%27%23f4f0e8%27 text-anchor=%27middle%27%3EM%3C/text%3E%3Ccircle cx=%2726%27 cy=%2722%27 r=%272.5%27 fill=%27%23d6402b%27/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="../styles.css?v=20261224" />
+  <link rel="stylesheet" href="../styles.css?v=20261224b" />
 </head>
 
 <body>
@@ -77,6 +77,11 @@
               <svg aria-hidden="true"><use href="#i-in"/></svg>LinkedIn
             </a>
           </div>
+          <div class="cv-links">
+            <span class="mono">CV · PDF</span>
+            <a hidden data-cv="ES" lang="es" hreflang="es" aria-label="Descargar CV en español (PDF)">Español ↓</a>
+            <a hidden data-cv="EN" lang="en" hreflang="en" aria-label="Download CV in English (PDF)">English ↓</a>
+          </div>
           <p class="hero-meta mono">
             <span>REST APIs</span><span>PostgreSQL</span><span>NLP</span><span>Testing</span>
           </p>
@@ -129,11 +134,17 @@
             <p>I worked on the migration to a separate reporting schema. An ETL job loads a 32-table star schema in one transaction. The dashboard uses aggregates and hides small groups to protect privacy.</p>
           </article>
         </div>
+        <div class="source-links">
+          <a href="https://github.com/MatiasCaubet/Laboratorio_exoma">View Exoma on GitHub ↗</a>
+          <a href="https://github.com/MatiasCaubet/Laboratorio_exoma/tree/main/sistema/app/logistica">Logistics</a>
+          <a href="https://github.com/MatiasCaubet/Laboratorio_exoma/blob/main/sistema/app/almacen/etl.py">ETL job</a>
+          <a href="https://github.com/MatiasCaubet/Laboratorio_exoma/blob/main/sistema/app/metricas/privacidad.py">Dashboard privacy</a>
+        </div>
         <details class="exoma-notes">
           <summary>Architecture, permissions and integrations</summary>
           <div class="cascade"><span>React + TypeScript</span><i>→</i><span>Django Ninja</span><i>→</i><span>PostgreSQL</span><i>→</i><span class="ai">ETL</span><i>→</i><span>Dashboard</span></div>
           <p>The API enforces permissions for seven roles. A route planner needs today’s appointments, while a director needs to compare time periods. We kept reporting queries separate from everyday transactions.</p>
-          <p>We put external HTTP calls behind adapters. Local substitutes let us demonstrate the workflow and test how the system responds when a service is unavailable. The team’s source code and internal documentation are private.</p>
+          <p>We put external HTTP calls behind adapters. Local substitutes let us demonstrate the workflow and test how the system responds when a service is unavailable.</p>
         </details>
       </div>
     </section>
@@ -186,10 +197,10 @@
             </div>
           </article>
 
-          <article class="case reveal">
+          <article class="case reveal" id="lifia">
             <div class="case-side">
               <span class="case-num">02</span>
-              <span class="case-ctx mono">Research<br>NLP</span>
+              <span class="case-ctx mono">Research<br>LIFIA · UNLP</span>
             </div>
             <div>
               <h3>Impersonal sentences in English</h3>
@@ -197,7 +208,7 @@
               <div class="cascade"><span>POST /analyze</span><i>→</i><span>spaCy</span><i>→</i><span>rules</span><i>→</i><span class="ai">classifier for ambiguous cases</span></div>
               <div class="case-cols">
                 <div><h4 class="mono">Research</h4>
-                  <p>At UNLP’s School of Computer Science I work on a service that flags impersonal constructions when reviewing software requirements.</p></div>
+                  <p>I joined a research project at LIFIA, UNLP’s School of Computer Science, in March 2026. I helped build a service that flags impersonal constructions in software requirements.</p></div>
                 <div><h4 class="mono">Analysis</h4>
                   <p>We use spaCy to parse dependencies between words. If the rules are inconclusive, a classifier trained on our own corpus handles the sentence.</p></div>
                 <div><h4 class="mono">Output</h4>
@@ -287,6 +298,23 @@
           </li>
         </ul>
 
+        <aside class="test-note" id="tests" aria-labelledby="tests-title">
+          <h3 id="tests-title">Integration tests and coverage</h3>
+          <div class="test-grid">
+            <div>
+              <h4 class="mono">EventHub · .NET 8</h4>
+              <p>What can a visitor see before signing in? The tests start the API with PostgreSQL and check that the catalog is public and personal tickets require authentication. Coverlet measures unit test coverage.</p>
+              <a href="https://github.com/MatiasCaubet/DotNet/blob/main/EventHub/test/EventHub.IntegrationTests/ApiTests.cs">HTTP tests</a>
+              <a href="https://github.com/MatiasCaubet/DotNet/actions/workflows/ci.yml"> .NET results ↗</a>
+            </div>
+            <div>
+              <h4 class="mono">Bazar · Note · Supermercado</h4>
+              <p>Each Spring Boot API runs with its own MySQL database. I check that it lists records and rejects malformed JSON without saving data. JaCoCo measures the lines and branches exercised by the tests and HTTP requests.</p>
+              <a href="https://github.com/MatiasCaubet/SpringBoot/blob/main/.github/workflows/ci.yml">CI workflow</a>
+              <a href="https://github.com/MatiasCaubet/SpringBoot/actions/workflows/ci.yml">Java results ↗</a>
+            </div>
+          </div>
+        </aside>
         <p class="repos mono reveal">
           Repositories:
           <a href="https://github.com/MatiasCaubet/SpringBoot" target="_blank" rel="noreferrer">SpringBoot ↗</a>
@@ -356,5 +384,6 @@
 
   </main>
   <script src="../script.js?v=20261118"></script>
+  <script src="../cv.js?v=20261224" defer></script>
 </body>
 </html>
