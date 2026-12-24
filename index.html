@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Matías Caubet · Backend + IA aplicada</title>
-  <meta name="description" content="Matías Caubet, desarrollador backend (Java/Spring Boot, C#/.NET, Python). Servicios con reglas claras e IA donde las reglas terminan." />
+  <meta name="description" content="Matías Caubet, Analista Programador Universitario de la UNLP. Desarrollo backend con Python, Java y C#. Proyectos de datos y procesamiento del lenguaje natural." />
   <link rel="alternate" hreflang="es" href="https://matiascaubet.github.io/" />
   <link rel="alternate" hreflang="en" href="https://matiascaubet.github.io/en/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://matiascaubet.github.io/" />
   <meta property="og:title" content="Matías Caubet · Backend + IA aplicada" />
-  <meta property="og:description" content="Backend con reglas claras e IA donde las reglas terminan. Java, .NET, Python y NLP." />
+  <meta property="og:description" content="Matías Caubet, Analista Programador Universitario de la UNLP. Desarrollo backend con Python, Java y C#. Proyectos de datos y procesamiento del lenguaje natural." />
   <meta property="og:image" content="https://matiascaubet.github.io/imagenMatias.jpg" />
   <meta property="og:locale" content="es_AR" />
 
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231b1a17%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Georgia%27 font-size=%2720%27 fill=%27%23f4f0e8%27 text-anchor=%27middle%27%3EM%3C/text%3E%3Ccircle cx=%2726%27 cy=%2722%27 r=%272.5%27 fill=%27%23d6402b%27/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=20261118" />
+  <link rel="stylesheet" href="styles.css?v=20261224" />
 </head>
 
 <body>
@@ -41,8 +41,8 @@
       </a>
 
       <nav class="nav" data-nav id="nav" aria-label="Navegación principal">
-        <a href="#enfoque">Enfoque</a>
-        <a href="#desarrollos">Desarrollos</a>
+        <a href="#exoma">Exoma</a>
+        <a href="#desarrollos">NLP</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#contacto">Contacto</a>
@@ -65,15 +65,11 @@
     <section class="hero" id="inicio">
       <div class="wrap hero-grid">
         <div>
-          <p class="hero-kicker mono">Backend · NLP · Argentina</p>
-          <h1 class="hero-title">Backend con reglas claras e IA donde las reglas terminan.</h1>
-          <p class="hero-sub">
-            Desarrollo APIs y servicios con <strong>Java / Spring Boot</strong>, <strong>C# / .NET</strong> y
-            <strong>Python</strong>. En los proyectos de lenguaje natural primero resuelve lo determinista;
-            el modelo entra solo cuando las reglas no alcanzan, y su respuesta se valida antes de salir.
-          </p>
+          <p class="hero-kicker mono">Matías Caubet · La Plata, Argentina</p>
+          <h1 class="hero-title">Desarrollo backend <em>y datos</em></h1>
+          <p class="hero-sub">Soy Analista Programador Universitario de la UNLP y sigo cursando la Licenciatura en Informática. Trabajo con <strong>Python, Java y C#</strong>. Lo que más me gusta del backend es entender cómo trabaja la gente y llevar eso al diseño del sistema.</p>
           <div class="hero-cta">
-            <a class="btn btn-solid" href="#desarrollos">Ver desarrollos y proyectos</a>
+            <a class="btn btn-solid" href="#exoma">Ver el caso Exoma</a>
             <a class="btn btn-line" href="https://github.com/MatiasCaubet" target="_blank" rel="noreferrer">
               <svg aria-hidden="true"><use href="#i-gh"/></svg>GitHub
             </a>
@@ -86,60 +82,59 @@
           </p>
         </div>
 
-        <figure class="diagram" aria-label="Diagrama: primero lógica, después modelo de IA, y validación de toda propuesta">
-          <div class="diagram-head mono"><span>Fig. 1</span><span>Flujo de un servicio</span></div>
-          <svg viewBox="0 0 360 318" role="img" aria-hidden="true">
-            <path class="flow" d="M8 50 H120 V302" />
-            <path class="tip" d="M114 298 L120 310 L126 298 Z" />
-
-            <rect class="box" x="44" y="20" width="300" height="62" />
-            <text class="lbl" x="58" y="42">01 · LÓGICA</text>
-            <text class="frm" x="330" y="42" text-anchor="end">∀x P(x) → R(x)</text>
-            <text class="ttl" x="58" y="68">Reglas deterministas</text>
-
-            <text class="note" x="132" y="106">solo si ninguna regla aplica</text>
-
-            <rect class="box ai" x="44" y="120" width="300" height="62" />
-            <text class="lbl" x="58" y="142">02 · MODELO DE IA</text>
-            <text class="frm" x="330" y="142" text-anchor="end">p(y | x)</text>
-            <text class="ttl" x="58" y="168">Propone candidatos</text>
-
-            <text class="note" x="132" y="206">toda propuesta se verifica</text>
-
-            <rect class="box" x="44" y="220" width="300" height="62" />
-            <text class="lbl" x="58" y="242">03 · VALIDACIÓN</text>
-            <text class="frm" x="330" y="242" text-anchor="end">y ⊨ C ?</text>
-            <text class="ttl" x="58" y="268">Contra lo que es válido</text>
+        <figure class="diagram">
+          <div class="diagram-head mono"><span>Exoma</span><span>Ejemplo de diseño</span></div>
+          <svg viewBox="0 0 360 242" role="img" aria-label="Un estudio incluye dos extracciones y un solo pago">
+            <path class="flow" d="M180 66 V103 H87 V136 M180 103 H273 V136"/>
+            <rect class="box" x="64" y="6" width="232" height="60"/>
+            <text class="lbl" x="180" y="27" text-anchor="middle">ESTUDIO · 001</text>
+            <text class="ttl" x="180" y="51" text-anchor="middle">Un pago registrado</text>
+            <rect class="box" x="3" y="136" width="168" height="74"/>
+            <rect class="box ai" x="189" y="136" width="168" height="74"/>
+            <text class="lbl" x="87" y="161" text-anchor="middle">EXTRACCIÓN 01</text>
+            <text class="ttl" x="87" y="190" text-anchor="middle">A repetir</text>
+            <text class="lbl" x="273" y="161" text-anchor="middle">EXTRACCIÓN 02</text>
+            <text class="ttl" x="273" y="190" text-anchor="middle">Nuevo turno</text>
+            <text class="note" x="273" y="230" text-anchor="middle">sin otro cobro</text>
           </svg>
-          <figcaption class="diagram-foot">La lógica define el contrato. La IA propone dentro de él.</figcaption>
+          <figcaption class="diagram-foot">Si hay que repetir una extracción, ¿qué pasa con el estudio que ya se pagó?</figcaption>
         </figure>
       </div>
     </section>
 
     <!-- ═════════ ENFOQUE ═════════ -->
-    <section id="enfoque">
-      <div class="wrap">
+    <section id="exoma">
+      <div class="wrap" id="enfoque">
         <header class="sec-head reveal">
-          <p class="sec-num mono"><b>01</b> / Enfoque</p>
-          <h2 class="sec-title">Lo predecible primero, <em>lo flexible</em> después.</h2>
+          <p class="sec-num mono"><b>01</b> / Caso de estudio</p>
+          <div>
+            <h2 class="sec-title">Laboratorio <em>Exoma</em></h2>
+            <p class="sec-lead">En el Taller de Desarrollo de Software Guiado por los Requerimientos de la UNLP, tres compañeros y yo armamos un sistema para gestionar el trabajo de un laboratorio. Tuvimos que decidir qué hacer cuando había que pedir una segunda muestra.</p>
+          </div>
         </header>
         <div class="principles">
           <article class="principle reveal">
-            <p class="mono">i.</p>
-            <h3>Lo determinista primero</h3>
-            <p>Si una regla, una consulta o un índice resuelven el caso, no hace falta un modelo. Es más barato, más rápido y se puede explicar.</p>
+            <p class="mono">01</p>
+            <h3>El modelo de datos</h3>
+            <p>Separamos el estudio de las muestras y de los lotes. Si hay que repetir la extracción, se asigna otro turno para el mismo estudio. El lote cerrado queda como estaba y el paciente conserva el pago.</p>
           </article>
           <article class="principle reveal">
-            <p class="mono">ii.</p>
-            <h3>El modelo propone, las reglas validan</h3>
-            <p>Cuando entra un modelo, su salida se contrasta contra un conjunto cerrado de respuestas válidas. Lo que no cumple, no sale.</p>
+            <p class="mono">02</p>
+            <h3>En qué trabajé</h3>
+            <p>Participé en el armado de las órdenes del día y los recorridos, los avisos y la generación de informes en PDF. También trabajé en el tablero de dirección y preparé datos de prueba para mostrar el circuito completo.</p>
           </article>
           <article class="principle reveal">
-            <p class="mono">iii.</p>
-            <h3>Trazable y con plan B</h3>
-            <p>Cada resultado indica qué capa lo produjo. Si el componente de IA falla, el servicio sigue respondiendo con lo que sí puede garantizar.</p>
+            <p class="mono">03</p>
+            <h3>El tablero de dirección</h3>
+            <p>Trabajé en la migración a un esquema de análisis separado. Un proceso ETL carga las 32 tablas del modelo en estrella en una transacción. El tablero muestra datos agregados y oculta los grupos muy chicos para preservar la privacidad.</p>
           </article>
         </div>
+        <details class="exoma-notes">
+          <summary>Arquitectura, permisos e integraciones</summary>
+          <div class="cascade"><span>React + TypeScript</span><i>→</i><span>Django Ninja</span><i>→</i><span>PostgreSQL</span><i>→</i><span class="ai">ETL</span><i>→</i><span>Tablero</span></div>
+          <p>La API controla los permisos de siete roles. Por ejemplo, quien organiza los recorridos necesita ver los turnos de ese día. A dirección le interesa comparar períodos. Para eso separamos las consultas del tablero de las operaciones diarias.</p>
+          <p>Aislamos las llamadas HTTP a servicios externos en adaptadores. Para la demo podíamos reemplazarlas por respuestas locales y probar qué pasaba si un servicio no contestaba. El código y la documentación interna del equipo son privados.</p>
+        </details>
       </div>
     </section>
 
@@ -149,8 +144,8 @@
         <header class="sec-head reveal">
           <p class="sec-num mono"><b>02</b> / Desarrollos</p>
           <div>
-            <h2 class="sec-title">Dos desarrollos de <em>lenguaje natural</em>.</h2>
-            <p class="sec-lead">Proyectos académicos y de investigación. Se describen a nivel de arquitectura: el código y los datos no son públicos.</p>
+            <h2 class="sec-title">Procesamiento del <em>lenguaje natural</em></h2>
+            <p class="sec-lead">En un proyecto trabajé con los términos que usa un paciente. En el otro, con las oraciones que se escriben al documentar requerimientos de software.</p>
           </div>
         </header>
 
@@ -182,7 +177,7 @@
                 </div>
                 <div>
                   <h4 class="mono">Resultado</h4>
-                  <p>Modelo cuantizado de 118 a 35 MB y latencia de 5–8 s a ~0,5 s. La herramienta sugiere; el profesional decide.</p>
+                  <p>En las pruebas, al cuantizar el modelo pasamos de 118 a 35 MB. La búsqueda que tardaba entre 5 y 8 segundos pasó a demorar alrededor de medio segundo.</p>
                 </div>
               </div>
               <div class="tags" style="margin-top:20px">
@@ -197,32 +192,18 @@
               <span class="case-ctx mono">Investigación<br>NLP</span>
             </div>
             <div>
-              <h3>Clasificador de oraciones impersonales</h3>
-              <p class="case-hook">Un clasificador que sabe decir «no sé».</p>
-              <div class="cascade" aria-label="Flujo de clasificación">
-                <span>reglas</span><i>→</i><span>¿ambiguo?</span><i>→</i><span class="ai">modelo (próxima etapa)</span>
-              </div>
+              <h3>Oraciones impersonales en inglés</h3>
+              <p class="case-hook">¿A qué se refiere “it” en “It is required to log in”?</p>
+              <div class="cascade"><span>POST /analyze</span><i>→</i><span>spaCy</span><i>→</i><span>reglas</span><i>→</i><span class="ai">clasificador si hay dudas</span></div>
               <div class="case-cols">
-                <div>
-                  <h4 class="mono">Problema</h4>
-                  <p>Detectar oraciones impersonales en textos en inglés, una señal útil para revisar la calidad de la redacción técnica.</p>
-                </div>
-                <div>
-                  <h4 class="mono">Enfoque</h4>
-                  <ul>
-                    <li>Reglas sobre el árbol de dependencias</li>
-                    <li>Léxicos acotados para los casos frecuentes</li>
-                    <li>La ambigüedad es un resultado explícito: no se fuerza una etiqueta</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 class="mono">Resultado</h4>
-                  <p>Microservicio liviano que corre en CPU e informa qué regla produjo cada resultado. Derivar los casos ambiguos a un modelo está diseñado como siguiente etapa.</p>
-                </div>
+                <div><h4 class="mono">Investigación</h4>
+                  <p>En la Facultad de Informática de la UNLP colaboro en un microservicio que detecta construcciones impersonales al revisar la redacción de requerimientos.</p></div>
+                <div><h4 class="mono">Análisis</h4>
+                  <p>Con spaCy analizamos las relaciones entre las palabras. Cuando las reglas no alcanzan para decidir, la oración pasa a un clasificador que entrenamos con un corpus propio.</p></div>
+                <div><h4 class="mono">Resultado</h4>
+                  <p>El modelo puntúa por separado las dos categorías. Si la evidencia sigue siendo insuficiente, el servicio devuelve el caso como ambiguo para que se pueda revisar.</p></div>
               </div>
-              <div class="tags" style="margin-top:20px">
-                <span class="tag">Python</span><span class="tag">spaCy</span><span class="tag">NLP</span><span class="tag">Microservicios</span>
-              </div>
+              <p class="case-foot"><a href="https://github.com/reqwithnlp-dotcom/Uso-de-NLP-AI-y-LLMs-a-textos-semiestructurados-para-mejorar-la-calidad-y-extraer-informacion/tree/main/oraciones-impersonales">Ver el microservicio en GitHub ↗</a> · Python · FastAPI · spaCy</p>
             </div>
           </article>
         </div>
@@ -235,8 +216,7 @@
         <header class="sec-head reveal">
           <p class="sec-num mono"><b>03</b> / Proyectos</p>
           <div>
-            <h2 class="sec-title">Proyectos de <em>desarrollo</em>.</h2>
-            <p class="sec-lead">APIs y aplicaciones con código público: capas bien separadas, DTOs, autenticación y documentación.</p>
+            <h2 class="sec-title">Proyectos con <em>código público</em></h2>
           </div>
         </header>
 
@@ -255,7 +235,7 @@
             <ul>
               <li>Análisis y redacción de historias de usuario</li>
               <li>Entidades, repositorios y servicios en Spring Boot</li>
-              <li>Reglas de negocio al crear clases: sin superposición de horarios por profesor, sin fines de semana ni fechas pasadas</li>
+              <li>Reglas de negocio al crear clases evitando superposiciones por profesor, fines de semana y fechas pasadas</li>
               <li>Clases recurrentes con un modelo de plantilla e instancias</li>
             </ul>
             <div class="tags">
@@ -288,7 +268,7 @@
           <li class="reveal" data-tags="spring">
             <a class="plist-name" href="https://github.com/MatiasCaubet/SpringBoot/tree/main/Note" target="_blank" rel="noreferrer">Notes App</a>
             <div class="tags"><span class="tag">Spring Boot</span><span class="tag">React</span></div>
-            <p>Full stack de notas con etiquetas y archivado: backend REST y frontend con Vite y React.</p>
+            <p>Permite buscar notas por etiqueta y ver cuáles siguen activas o se archivaron.</p>
           </li>
           <li class="reveal" data-tags="spring">
             <a class="plist-name" href="https://github.com/MatiasCaubet/SpringBoot/tree/main/supermercado" target="_blank" rel="noreferrer">Supermercado API</a>
@@ -298,7 +278,7 @@
           <li class="reveal" data-tags="spring">
             <a class="plist-name" href="https://github.com/MatiasCaubet/SpringBoot/tree/main/Bazar" target="_blank" rel="noreferrer">Bazar API</a>
             <div class="tags"><span class="tag">Spring Boot</span><span class="tag">Maven</span></div>
-            <p>Backend Java con estructura Maven, endpoints documentados y modelado UML.</p>
+            <p>Permite localizar productos con poco stock y consultar el resumen de ventas de una fecha.</p>
           </li>
           <li class="reveal" data-tags="dotnet grupal">
             <a class="plist-name" href="https://github.com/MatiasCaubet/ProyectoDotNet-grupal" target="_blank" rel="noreferrer">Proyecto grupal .NET</a>
@@ -321,7 +301,7 @@
       <div class="wrap">
         <header class="sec-head reveal">
           <p class="sec-num mono"><b>04</b> / Sobre mí</p>
-          <h2 class="sec-title">Del requerimiento a un servicio <em>que se pueda explicar</em>.</h2>
+          <h2 class="sec-title">De Historia a <em>Informática</em></h2>
         </header>
         <div class="about">
           <figure class="photo reveal">
@@ -329,16 +309,17 @@
             <figcaption class="mono">Argentina</figcaption>
           </figure>
           <div class="about-text reveal">
-            <p class="lead">Desarrollador backend con formación en informática y en ciencias sociales.</p>
-            <p>Esa combinación me hace mirar dos cosas a la vez: cómo está construido un sistema y cómo lo usa la gente. Trabajo con <strong>Java / Spring Boot</strong> y <strong>C# / .NET</strong> en APIs con capas claras, DTOs, autenticación JWT, documentación y tests.</p>
-            <p>Con <strong>Python y SQL</strong> automatizo procesos y trabajo con datos. En proyectos académicos y de investigación aplico NLP con un criterio simple: usar IA donde las reglas se terminan, no en lugar de las reglas.</p>
+            <p class="lead">Antes de estudiar Informática me recibí de Profesor en Historia y de Magíster en Relaciones Internacionales en la UNLP.</p>
+            <p>En mi trabajo en la administración pública bonaerense proceso y valido datos para elaborar informes. Una parte importante de esa tarea es detectar cuándo dos planillas usan nombres distintos para la misma dependencia. Con Python y SQL automatizo esos cruces y separo los casos que hay que revisar.</p>
+            <p>En diciembre de 2026 me recibí de Analista Programador Universitario. Me interesa seguir trabajando en desarrollo backend y en proyectos que combinen datos e inteligencia artificial.</p>
             <dl class="stack">
               <div><dt class="mono">Lenguajes</dt><dd>Java · C# · Python · SQL</dd></div>
-              <div><dt class="mono">Backend</dt><dd>Spring Boot · .NET 8 · Flask</dd></div>
-              <div><dt class="mono">Datos</dt><dd>PostgreSQL · pg_trgm · pandas</dd></div>
+              <div><dt class="mono">Backend</dt><dd>Django Ninja · FastAPI · Spring Boot · .NET 8 · Flask</dd></div>
+              <div><dt class="mono">Datos</dt><dd>PostgreSQL · MySQL · pandas · ETL</dd></div>
               <div><dt class="mono">NLP</dt><dd>spaCy · embeddings</dd></div>
-              <div><dt class="mono">Frontend</dt><dd>React · Vue</dd></div>
-              <div><dt class="mono">Herramientas</dt><dd>Docker · Git · Swagger · Postman</dd></div>
+              <div><dt class="mono">Frontend</dt><dd>React · TypeScript · Vue</dd></div>
+              <div><dt class="mono">Herramientas</dt><dd>Linux · Bash · Docker · Git · GitHub Actions</dd></div>
+              <div><dt class="mono">IA agéntica</dt><dd>Codex · Claude Code · OpenCode</dd></div>
             </dl>
           </div>
         </div>
@@ -351,7 +332,7 @@
         <div class="contact-grid">
           <div class="reveal">
             <span class="mono">05 / Contacto</span>
-            <h2>¿Hablamos de <em>tu proyecto</em>?</h2>
+            <h2>¿Hablamos?</h2>
             <p>Para oportunidades laborales, colaborar en un proyecto o revisar alguno de estos desarrollos en detalle.</p>
           </div>
           <div class="clinks reveal">
