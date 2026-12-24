@@ -2,7 +2,7 @@ name: Portfolio
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'en/index.html', 'styles.css', 'script.js', '.github/workflows/portfolio.yml']
+    paths: ['index.html', 'en/index.html', 'styles.css', 'script.js', 'cv.js', '.github/workflows/portfolio.yml']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -24,6 +24,8 @@ jobs:
           trap 'kill "$server"' EXIT
           node --input-type=module <<'JS'
           import { chromium } from 'playwright-core';
+          import { readFile } from 'node:fs/promises';
+          import { createHash } from 'node:crypto';
           import assert from 'node:assert/strict';
           const browser = await chromium.launch({channel: 'chrome'});
           try {
@@ -34,6 +36,21 @@ jobs:
             await page.route('**/*', r => r.request().url().startsWith('http://127.0.0.1:8123/') ? r.continue() : r.abort());
             for (const path of ['/', '/en/']) {
               await page.goto('http://127.0.0.1:8123' + path);
+              for (const [language, digest] of Object.entries({
+                ES: 'f527e89b674ab96f964ff17f9f5dea5ea5edd1fa73e77361e8d95635ad3d49a6',
+                EN: '80dc158ad7adf5376c1fcff996aa4932615cbf6a01e14b1028080cae5404f85c'
+              })) {
+                const link = page.locator('a[data-cv="' + language + '"]');
+                const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+                assert.equal(download.suggestedFilename(), 'Matias-Caubet-CV-' + language + '.pdf');
+                const bytes = await readFile(await download.path());
+                assert.equal(createHash('sha256').update(bytes).digest('hex'), digest);
+                console.log(path, language, 'PDF verified', bytes.length, 'bytes');
+              }
+              assert.equal(await page.locator('#exoma a[href="https://github.com/MatiasCaubet/Laboratorio_exoma"]').count(), 1);
+              assert.equal(await page.locator('#lifia a[href$="/oraciones-impersonales"]').count(), 1);
+              assert.equal(await page.locator('#tests a[href$="/actions/workflows/ci.yml"]').count(), 2);
+
               assert.equal(await page.locator('h1').count(), 1);
               assert.deepEqual(await page.evaluate(() => [...document.links]
                 .filter(a => a.hash && a.origin === location.origin && !document.getElementById(a.hash.slice(1)))
