@@ -443,3 +443,25 @@ section { padding-block: var(--sec); }
   .stack { grid-template-columns: 1fr; }
   .diagram { box-shadow: 5px 5px 0 var(--ink); padding: 16px; }
 }
+/* Exoma */
+.exoma-notes {
+  margin-top: 32px;
+  border-block: 1px solid var(--rule);
+  padding: 18px 0;
+}
+.exoma-notes summary { cursor: pointer; color: var(--red); font-weight: 500; }
+.exoma-notes p { max-width: 78ch; color: var(--ink-2); margin: 14px 0; }
+.hero-grid > *, .case > *, .case-cols > *, .sec-head > *, .about > * { min-width: 0; }
+.hero-title, .sec-title, .case h3 { text-wrap: balance; overflow-wrap: anywhere; }
+.case-foot a { color: var(--red); text-underline-offset: 4px; }
+@media (max-width: 480px) {
+  .hero { padding-top: 36px; }
+  .hero-cta { gap: 9px; margin-top: 24px; }
+  .hero-meta { gap: 8px 14px; }
+  .hero-cta .btn-solid { width: 100%; }
+  .hero-cta .btn-line { flex: 1; padding-inline: 10px; }
+  .hero-kicker { font-size: .68rem; }
+  .case, .pcard { padding: 17px; }
+  .diagram-head { font-size: .64rem; }
+  .cascade { overflow-wrap: anywhere; }
+}
